@@ -55,5 +55,6 @@ class Beer(Loader):
 
             if name == "RateBeer":
                 data["rating"] = data["rating"].apply(lambda x: x.split("/")[0])
+            data["rating"] = pd.to_numeric(data["rating"])
 
             return data
