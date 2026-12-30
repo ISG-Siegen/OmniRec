@@ -32,5 +32,5 @@ class SteamRecommendations(Loader):
                     "user",
                 ],
             )
-            data = data[data["rating"]]
+            data = data[data["rating"]].drop(columns="rating")
             return data
