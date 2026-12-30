@@ -31,4 +31,4 @@ class Gowalla(Loader):
             header=None,
             sep="\t",
         )
-        return df[["user", "item", "rating", "timestamp"]]
+        return df[["user", "item", "timestamp"]]
