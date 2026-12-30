@@ -196,7 +196,10 @@ class RecBole(Runner):
                 scores = uid_top_k_score.cpu().numpy().tolist()[0]
 
                 for rank, (iid, score) in enumerate(zip(items, scores), start=1):
-                    rows.append((uid, iid, rank, score))
+                    # masked (padding or seen) items fill the list when
+                    # fewer than k unseen items are left
+                    if score != -np.inf:
+                        rows.append((uid, iid, rank, score))
 
             # TODO: Put stuff like this in post_predict
 
